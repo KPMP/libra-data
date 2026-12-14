@@ -1,4 +1,6 @@
-FROM python:3.10-slim-bullseye
+FROM python:3.10-slim-trixie
+
+USER root
 
 COPY requirements.txt ./
 
