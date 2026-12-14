@@ -43,16 +43,6 @@ class DLUWatcher:
             self.update_packages_for_globus(packages)
             self.copy_packages_to_DLU(packages)
             
-    def watch_for_side_manifest_records(self):
-        equal_num_rows = self.dlu_management.get_equal_num_rows()
-        if equal_num_rows == 1:
-            logger.info("No new records found in slide_manifest_import")
-        else:
-            self.update_slide_scan_curation()
-            
-    def update_slide_scan_curation(self):
-        logger.info("Importing new row(s) into slide_scan_curation")
-        self.slide_management.process_slide_manifest_imports()
         
     def update_packages_for_globus(self, packages):
         for index, package_result in enumerate(packages):
@@ -192,9 +182,6 @@ class DLUWatcher:
             self.dlu_state.set_package_state(package_id, PackageState.UPLOAD_SUCCEEDED)
             self.dlu_state.clear_cache()
 
-    def fill_in_null_package_ids(self):
-        self.slide_management.fill_in_package_ids()
-
     def do_wsi_file_renames(self, globus_data_directory: str, package_id: str):
         logger.info("starting rename process")
         error_msg = ""
@@ -282,15 +269,11 @@ class DLUWatcher:
                 else:
                     self.dlu_management.set_dlu_package_error(failed_upload["packageId"])
                     logger.info("Marked package " + failed_upload["packageId"] + " as error due to UPLOAD_FAILED in MongoDB")
-            
-        
 
 if __name__ == "__main__":
     dlu_watcher = DLUWatcher()
     dlu_watcher.pickup_waiting_packages()
     while True:
         dlu_watcher.watch_for_packages()
-        dlu_watcher.watch_for_side_manifest_records()
-        dlu_watcher.fill_in_null_package_ids()
         dlu_watcher.mark_packages_with_error()
         time.sleep(60) 
