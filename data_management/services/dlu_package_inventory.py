@@ -29,7 +29,7 @@ class DLUPackageInventory:
             (status, package_id,)
         )
         
-    def get_waiting_files(self):
+    def get_waiting_packages(self):
         return self.db.get_data(
             'Select * from data_management.data_manager_data_v where globus_dlu_status = "waiting" and ready_to_move_from_globus = "yes"'
         )

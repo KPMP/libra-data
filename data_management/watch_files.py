@@ -66,11 +66,11 @@ class DLUWatcher:
             dlu_files.append(file)
         return dlu_files
     
-    def pickup_waiting_files(self):
-        files_in_waiting = self.db.get_waiting_files()
-        if len(files_in_waiting) == 0:
+    def pickup_waiting_packages(self):
+        packages_in_waiting = self.db.get_waiting_packages()
+        if len(packages_in_waiting) == 0:
             return  logger.info(
-                "No records were found with status 'waiting'"
+                "No records were found with status 'waiting'"s
             )
         else:
             self.copy_packages_to_DLU(packages_in_waiting)
