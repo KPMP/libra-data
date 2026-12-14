@@ -70,7 +70,7 @@ class DLUWatcher:
         packages_in_waiting = self.db.get_waiting_packages()
         if len(packages_in_waiting) == 0:
             return  logger.info(
-                "No records were found with status 'waiting'"s
+                "No records were found with status 'waiting'"
             )
         else:
             self.copy_packages_to_DLU(packages_in_waiting)
