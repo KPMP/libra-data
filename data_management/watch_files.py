@@ -137,6 +137,7 @@ class DLUWatcher:
     def copy_packages_to_DLU(self, packages):
         file_list = None
         for _, package in enumerate(packages):
+            skip_copy = False
             package_id = package['dlu_package_id']
             logger.info("Copying package " + package_id)
 
