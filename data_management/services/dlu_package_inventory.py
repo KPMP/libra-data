@@ -38,6 +38,12 @@ class DLUPackageInventory:
         return self.db.get_data(
             'SELECT dlu_package_id, globus_dlu_status FROM data_management.data_manager_data_v WHERE ready_to_move_from_globus = "yes"'
         )
+        
+    def get_dlu_package(self, status):
+        return self.db.get_data(
+            'SELECT * FROM data_management.data_manager_data_v WHERE ready_to_move_from_globus = %s AND (globus_dlu_status IS NULL OR globus_dlu_status = "recalled")',
+            (status,)
+        )
 
     def get_package_status(self, package_id):
         return self.db.get_data(
