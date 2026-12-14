@@ -30,7 +30,6 @@ class DLUWatcher:
         self.dlu_file_handler = DLUFileHandler()
         self.dluPackage = DLUPackage()
         self.dlu_state = DLUState()
-        self.slide_management = SlideManagement(self.dlu_management)
         self.globus_data_directory = '/globus'
         self.dlu_data_directory = '/data'
 
